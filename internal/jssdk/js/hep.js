@@ -33,7 +33,7 @@
                     target === this.hoverBox) { // is NOT ignored elements
                     // console.log("TCL: target", target);
                     if (target === this.hoverBox) {
-                        // the truely hovered element behind the added hover box
+                        // the truly hovered element behind the added hover box
                         const hoveredElement = document.elementsFromPoint(e.clientX, e.clientY)[1];
                         // console.log("screenX: " + e.screenX);
                         // console.log("screenY: " + e.screenY);

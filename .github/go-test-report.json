@@ -7,9 +7,9 @@
     "skipped": 15
   },
   "coverage": {
-    "covered_statements": 4893,
-    "total_statements": 5885,
-    "percentage": 83.14,
+    "covered_statements": 4894,
+    "total_statements": 5886,
+    "percentage": 83.15,
     "threshold": 0
   },
   "packages": [
@@ -151,7 +151,7 @@
       "status": "pass",
       "tests": 5,
       "failed": 0,
-      "coverage": 94.34
+      "coverage": 94.39
     },
     {
       "name": "internal/telemetry",

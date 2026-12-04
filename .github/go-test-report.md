@@ -31,7 +31,7 @@
 | internal/logger | pass | 2 | 0 | 100.00% |
 | internal/network | pass | 44 | 0 | 90.42% |
 | internal/parser | pass | 82 | 0 | 74.79% |
-| internal/rule | pass | 26 | 0 | 91.89% |
+| internal/rule | pass | 26 | 0 | 91.91% |
 | internal/rulefile | pass | 7 | 0 | 93.26% |
 | internal/server | pass | 51 | 0 | 80.49% |
 | internal/source | pass | 5 | 0 | 94.39% |

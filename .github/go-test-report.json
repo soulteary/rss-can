@@ -1,38 +1,38 @@
 {
   "schema_version": "1.0",
   "tests": {
-    "total": 447,
-    "passed": 432,
+    "total": 495,
+    "passed": 480,
     "failed": 0,
     "skipped": 15
   },
   "coverage": {
-    "covered_statements": 4895,
+    "covered_statements": 5299,
     "total_statements": 5887,
-    "percentage": 83.15,
+    "percentage": 90.01,
     "threshold": 0
   },
   "packages": [
     {
       "name": ".",
       "status": "pass",
-      "tests": 1,
+      "tests": 4,
       "failed": 0,
-      "coverage": 2.78
+      "coverage": 86.11
     },
     {
       "name": "internal/access",
       "status": "pass",
-      "tests": 26,
+      "tests": 32,
       "failed": 0,
-      "coverage": 82.07
+      "coverage": 90.76
     },
     {
       "name": "internal/application",
       "status": "pass",
-      "tests": 30,
+      "tests": 33,
       "failed": 0,
-      "coverage": 89.72
+      "coverage": 96.84
     },
     {
       "name": "internal/browsertest",
@@ -44,9 +44,9 @@
     {
       "name": "internal/cacher",
       "status": "pass",
-      "tests": 28,
+      "tests": 30,
       "failed": 0,
-      "coverage": 89.26
+      "coverage": 92.96
     },
     {
       "name": "internal/cmd",
@@ -72,9 +72,9 @@
     {
       "name": "internal/feedservice",
       "status": "pass",
-      "tests": 28,
+      "tests": 30,
       "failed": 0,
-      "coverage": 89.9
+      "coverage": 92.36
     },
     {
       "name": "internal/fn",
@@ -114,16 +114,16 @@
     {
       "name": "internal/network",
       "status": "pass",
-      "tests": 44,
+      "tests": 46,
       "failed": 0,
-      "coverage": 90.42
+      "coverage": 91
     },
     {
       "name": "internal/parser",
       "status": "pass",
-      "tests": 82,
+      "tests": 94,
       "failed": 0,
-      "coverage": 74.79
+      "coverage": 83.64
     },
     {
       "name": "internal/rule",
@@ -142,9 +142,9 @@
     {
       "name": "internal/server",
       "status": "pass",
-      "tests": 51,
+      "tests": 67,
       "failed": 0,
-      "coverage": 80.49
+      "coverage": 89.38
     },
     {
       "name": "internal/source",
@@ -176,10 +176,10 @@
     },
     {
       "name": "scripts/bench-jssdk",
-      "status": "no_tests",
-      "tests": 0,
+      "status": "pass",
+      "tests": 2,
       "failed": 0,
-      "coverage": 0
+      "coverage": 89.9
     }
   ],
   "failures": null

@@ -77,6 +77,10 @@ func (s Spec) Validate() error {
 	if s.RefreshSeconds < 60 || s.RefreshSeconds > 86400 {
 		return errors.New("refresh_seconds must be between 60 and 86400")
 	}
+	return s.validateSelectors()
+}
+
+func (s Spec) validateSelectors() error {
 	for _, field := range []struct {
 		name, value string
 		required    bool

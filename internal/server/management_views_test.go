@@ -76,7 +76,7 @@ func TestInspectorReportsGenericFetchFailure(t *testing.T) {
 	}
 }
 
-func TestManagedSourcePreviewListAndDeleteRevision(t *testing.T) {
+func TestManagedSourcePreviewBoundsReturnedItems(t *testing.T) {
 	app, controller, _ := accessApp(t)
 	controller.Preview = func(_ context.Context, spec source.Spec) ([]define.InfoItem, error) {
 		if spec.URL != "https://example.org/news" {
@@ -88,12 +88,7 @@ func TestManagedSourcePreviewListAndDeleteRevision(t *testing.T) {
 		}
 		return result, nil
 	}
-	post := func(path, body string) (int, string) {
-		r := requestAs(http.MethodPost, path, "alice", body)
-		r.Header.Set("Origin", "https://rss.example")
-		return testResponse(t, app, r)
-	}
-	status, body := post("/api/sources/preview", sourceBody("Preview"))
+	status, body := postSourceManagement(t, app, "/api/sources/preview", sourceBody("Preview"))
 	var preview struct {
 		Items []define.InfoItem `json:"items"`
 		Mode  string            `json:"mode"`
@@ -101,7 +96,21 @@ func TestManagedSourcePreviewListAndDeleteRevision(t *testing.T) {
 	if status != 200 || json.Unmarshal([]byte(body), &preview) != nil || preview.Mode != "ssr" || len(preview.Items) != 5 || preview.Items[4].Title != "Message 4" {
 		t.Fatalf("unexpected preview response %d %s", status, body)
 	}
-	status, body = post("/api/sources", sourceBody("Owned"))
+}
+
+func postSourceManagement(t *testing.T, app *fiber.App, path, body string) (int, string) {
+	t.Helper()
+	request := requestAs(http.MethodPost, path, "alice", body)
+	request.Header.Set("Origin", "https://rss.example")
+	return testResponse(t, app, request)
+}
+
+func TestManagedSourceListAndDeleteRevision(t *testing.T) {
+	app, controller, _ := accessApp(t)
+	controller.Preview = func(context.Context, source.Spec) ([]define.InfoItem, error) {
+		return []define.InfoItem{{Title: "Preview article", Link: "https://example.org/posts/one"}}, nil
+	}
+	status, body := postSourceManagement(t, app, "/api/sources", sourceBody("Owned"))
 	var created struct {
 		Source access.Source `json:"source"`
 	}
@@ -109,7 +118,23 @@ func TestManagedSourcePreviewListAndDeleteRevision(t *testing.T) {
 		t.Fatalf("unexpected create response %d %s", status, body)
 	}
 	id := created.Source.ID
-	status, body = testResponse(t, app, requestAs(http.MethodGet, "/api/sources", "alice", ""))
+	assertListedManagedSource(t, app, id)
+	status, body = postSourceManagement(t, app, "/api/sources/"+id+"/delete", `{"revision":99}`)
+	if status != 409 || !strings.Contains(body, "SOURCE_CHANGED") {
+		t.Fatalf("stale revision = %d %s", status, body)
+	}
+	status, body = postSourceManagement(t, app, "/api/sources/"+id+"/delete", `{"revision":1}`)
+	if status != http.StatusNoContent {
+		t.Fatalf("delete = %d %s", status, body)
+	}
+	if _, ok := controller.Store.Managed(id); ok {
+		t.Fatal("deleted source is still managed")
+	}
+}
+
+func assertListedManagedSource(t *testing.T, app *fiber.App, id string) {
+	t.Helper()
+	status, body := testResponse(t, app, requestAs(http.MethodGet, "/api/sources", "alice", ""))
 	var listed struct {
 		Sources []struct {
 			ID        string       `json:"id"`
@@ -128,17 +153,6 @@ func TestManagedSourcePreviewListAndDeleteRevision(t *testing.T) {
 	}
 	if !found {
 		t.Fatalf("managed entry missing from owner list: %s", body)
-	}
-	status, body = post("/api/sources/"+id+"/delete", `{"revision":99}`)
-	if status != 409 || !strings.Contains(body, "SOURCE_CHANGED") {
-		t.Fatalf("stale revision = %d %s", status, body)
-	}
-	status, body = post("/api/sources/"+id+"/delete", `{"revision":1}`)
-	if status != http.StatusNoContent {
-		t.Fatalf("delete = %d %s", status, body)
-	}
-	if _, ok := controller.Store.Managed(id); ok {
-		t.Fatal("deleted source is still managed")
 	}
 }
 

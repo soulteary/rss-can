@@ -48,6 +48,10 @@ func ValidateConfig(config define.JavaScriptConfig) error {
 			return fmt.Errorf("invalid Pager selector: %w", err)
 		}
 	}
+	return validateOutputExpressions(config)
+}
+
+func validateOutputExpressions(config define.JavaScriptConfig) error {
 	for _, field := range []struct {
 		name string
 		hook define.ConfigHook

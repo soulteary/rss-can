@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0",
   "tests": {
-    "total": 495,
-    "passed": 480,
+    "total": 497,
+    "passed": 482,
     "failed": 0,
     "skipped": 15
   },
   "coverage": {
-    "covered_statements": 5299,
+    "covered_statements": 5306,
     "total_statements": 5887,
-    "percentage": 90.01,
+    "percentage": 90.13,
     "threshold": 0
   },
   "packages": [
@@ -23,9 +23,9 @@
     {
       "name": "internal/access",
       "status": "pass",
-      "tests": 32,
+      "tests": 34,
       "failed": 0,
-      "coverage": 90.76
+      "coverage": 91.85
     },
     {
       "name": "internal/application",
@@ -130,7 +130,7 @@
       "status": "pass",
       "tests": 26,
       "failed": 0,
-      "coverage": 91.91
+      "coverage": 92.18
     },
     {
       "name": "internal/rulefile",

@@ -4,11 +4,11 @@
 
 | Metric | Value |
 | --- | --- |
-| Total | 495 |
-| Passed | 480 |
+| Total | 497 |
+| Passed | 482 |
 | Failed | 0 |
 | Skipped | 15 |
-| Coverage | 90.01% |
+| Coverage | 90.13% |
 | Threshold | 0.00% |
 
 ### Packages
@@ -16,7 +16,7 @@
 | Package | Status | Tests | Failed | Coverage |
 | --- | --- | --- | --- | --- |
 | . | pass | 4 | 0 | 86.11% |
-| internal/access | pass | 32 | 0 | 90.76% |
+| internal/access | pass | 34 | 0 | 91.85% |
 | internal/application | pass | 33 | 0 | 96.84% |
 | internal/browsertest | pass | 4 | 0 | 87.10% |
 | internal/cacher | pass | 30 | 0 | 92.96% |
@@ -31,7 +31,7 @@
 | internal/logger | pass | 2 | 0 | 100.00% |
 | internal/network | pass | 46 | 0 | 91.00% |
 | internal/parser | pass | 94 | 0 | 83.64% |
-| internal/rule | pass | 26 | 0 | 91.91% |
+| internal/rule | pass | 26 | 0 | 92.18% |
 | internal/rulefile | pass | 7 | 0 | 93.26% |
 | internal/server | pass | 67 | 0 | 89.38% |
 | internal/source | pass | 5 | 0 | 94.39% |

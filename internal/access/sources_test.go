@@ -152,3 +152,46 @@ func TestManagedDeleteRevokesGrantsAndRejectsStaleEditors(t *testing.T) {
 		t.Fatal("alice consumed bob's source quota", err)
 	}
 }
+
+func TestRejectedRollbacksPreserveManagedSource(t *testing.T) {
+	s := testStore(t)
+	if err := s.EnsurePrincipal("alice"); err != nil {
+		t.Fatal(err)
+	}
+	src, err := s.CreateManaged("alice", managedSpec())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = s.RollbackManaged("bob", src.ID, src.Revision); !errors.Is(err, ErrDenied) {
+		t.Fatalf("rollback by another subject: %v", err)
+	}
+	if _, err = s.RollbackManaged("alice", src.ID, src.Revision); !errors.Is(err, ErrInvalid) {
+		t.Fatalf("rollback without history: %v", err)
+	}
+	spec := managedSpec()
+	spec.Name = "Edited"
+	updated, err := s.UpdateManaged("alice", src.ID, spec, src.Revision)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = s.RollbackManaged("alice", src.ID, src.Revision); !errors.Is(err, ErrConflict) {
+		t.Fatalf("rollback with a stale revision: %v", err)
+	}
+	current, ok := s.Managed(src.ID)
+	if !ok || current.Revision != updated.Revision || current.Spec.Name != "Edited" || len(current.Previous) != 1 {
+		t.Fatalf("rejected rollback changed the source: %+v", current)
+	}
+}
+
+func TestEnsurePrincipalRejectsInvalidInputAndClosedStore(t *testing.T) {
+	s := testStore(t)
+	if err := s.EnsurePrincipal(""); !errors.Is(err, ErrInvalid) {
+		t.Fatalf("empty subject: %v", err)
+	}
+	if err := s.Close(); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.EnsurePrincipal("alice"); err == nil {
+		t.Fatal("closed store accepted a new principal")
+	}
+}

@@ -6,13 +6,13 @@ require (
 	github.com/chromedp/cdproto v0.160.9
 	github.com/chromedp/chromedp v0.24.0
 	github.com/gofiber/fiber/v3 v3.7.0
-	github.com/redis/go-redis/v9 v9.24.0
-	github.com/soulteary/cache-kit/v2 v2.1.4
+	github.com/redis/go-redis/v9 v9.24.1
+	github.com/soulteary/cache-kit/v2 v2.1.5
 	github.com/soulteary/cascadia v1.1.0
 	github.com/soulteary/feeds v1.3.1
 	github.com/soulteary/goquery v1.14.1
 	github.com/soulteary/html-to-markdown/v2 v2.0.2
-	github.com/soulteary/redis-kit v1.8.4
+	github.com/soulteary/redis-kit v1.8.5
 	go.uber.org/zap v1.28.0
 	golang.org/x/net v0.63.0
 	golang.org/x/sys v0.50.0

@@ -32,12 +32,12 @@ github.com/molecule-man/go-brrr v1.3.1 h1:EwaJUzRIlp/dFmIpzq4J17CA5Zi5OHo2vOGmu0
 github.com/molecule-man/go-brrr v1.3.1/go.mod h1:7ybW6/7gA3oKY45jOfVNjSJDtrr6ea4tzbsTkjmQDC4=
 github.com/philhofer/fwd v1.2.1 h1:UtpS73q8bFgy/yH3gCq8LSNvj5gv/FowNOiWZa7uKwQ=
 github.com/philhofer/fwd v1.2.1/go.mod h1:RqIHx9QI14HlwKwm98g9Re5prTQ6LdeRQn+gXJFxsJM=
-github.com/redis/go-redis/v9 v9.24.0 h1:X1AnQHWaSfMeggDQm7UFad1YwJmoZxVm5XkaP0kr6nQ=
-github.com/redis/go-redis/v9 v9.24.0/go.mod h1:ted97kpLnB4S2KJkTkw+7GzRjgkFnU909IIrksu+ut4=
+github.com/redis/go-redis/v9 v9.24.1 h1:WZ9a1QO2mkLFLYyQ1IPFvS4xBuCuZy9eXtIxppdj/Z0=
+github.com/redis/go-redis/v9 v9.24.1/go.mod h1:ted97kpLnB4S2KJkTkw+7GzRjgkFnU909IIrksu+ut4=
 github.com/shamaton/msgpack/v3 v3.2.7 h1:YuVYjZq5+NLIREdW52txCmEfVGIi4ithcdhOJhAmU5A=
 github.com/shamaton/msgpack/v3 v3.2.7/go.mod h1:sgBYvEiyz8JR1NC3yGRoPVME9xXovpnh3l/plW1nfRo=
-github.com/soulteary/cache-kit/v2 v2.1.4 h1:LtPchEUEII6QZNuovUCVGCFdavoUS5uHs/j4f4E7/9A=
-github.com/soulteary/cache-kit/v2 v2.1.4/go.mod h1:ISAwG0Nfcd7d1TeSUcwQ4fdH8ZY+FGjTSWYq+pmJScQ=
+github.com/soulteary/cache-kit/v2 v2.1.5 h1:qC9koq2xGXVJAmxBtWp44CzPtGhoJhfEniQVPQ0JRNE=
+github.com/soulteary/cache-kit/v2 v2.1.5/go.mod h1:ulsS2zy+CCvmfuv3d6oyS8QJBN7OvXPD8iCI/6f+dPg=
 github.com/soulteary/cascadia v1.1.0 h1:RqPpZxu1lSQJQ+feVqa9aUNry/6E12CDnhmVGGpVXQk=
 github.com/soulteary/cascadia v1.1.0/go.mod h1:Zng8oHcV1GU9BM9KWu5sTp68rZHPI7fH+9RlMpEGGyE=
 github.com/soulteary/feeds v1.3.1 h1:WevOovNvenPEsckqKALS3UZ8+UawDTl2DbOCky8T1HM=
@@ -46,8 +46,8 @@ github.com/soulteary/goquery v1.14.1 h1:1bEnA42+fmkH4tZLT2TyVfKlN/Ff+2sQkBpZeyqk
 github.com/soulteary/goquery v1.14.1/go.mod h1:c6uKOQj7pEOPxKBI207ZLEktOuQesGBojTezX9+5jR4=
 github.com/soulteary/html-to-markdown/v2 v2.0.2 h1:8/UBWHs+1IW4l8HQ4Y8xGK7cIl1QUSDBoz2Bjpr/5rE=
 github.com/soulteary/html-to-markdown/v2 v2.0.2/go.mod h1:z1hS/OD8Jibi0gRdCDnrErZoSUnW4savnOyuwJQib8I=
-github.com/soulteary/redis-kit v1.8.4 h1:Rv7tsSmem9HEWC/rMvC0sgTD6J12nhFWcYys9NG3MfU=
-github.com/soulteary/redis-kit v1.8.4/go.mod h1:8p8Nu8EZB6Yv56gTOw8eXcDhyw6pB8FVvLZHz4N3a4A=
+github.com/soulteary/redis-kit v1.8.5 h1:+Xs5xISFWQOJKLm9FzmzGzPLWi5weq8Zr5mPUew3yBQ=
+github.com/soulteary/redis-kit v1.8.5/go.mod h1:dkUf0rX4ZtxBUQ3T/EV6US7zhg+QR76iIhc3y7p8wsc=
 github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWDWE=
 github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=
 github.com/tinylib/msgp v1.6.5 h1:iAH6XTP7BpzErjBZlujJQXxA+GmRi2YWs6M4KdLtNbE=

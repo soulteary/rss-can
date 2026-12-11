@@ -7,9 +7,9 @@
     "skipped": 15
   },
   "coverage": {
-    "covered_statements": 5306,
+    "covered_statements": 5305,
     "total_statements": 5887,
-    "percentage": 90.13,
+    "percentage": 90.11,
     "threshold": 0
   },
   "packages": [
@@ -130,7 +130,7 @@
       "status": "pass",
       "tests": 26,
       "failed": 0,
-      "coverage": 92.18
+      "coverage": 91.91
     },
     {
       "name": "internal/rulefile",

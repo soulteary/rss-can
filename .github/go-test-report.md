@@ -8,7 +8,7 @@
 | Passed | 482 |
 | Failed | 0 |
 | Skipped | 15 |
-| Coverage | 90.13% |
+| Coverage | 90.11% |
 | Threshold | 0.00% |
 
 ### Packages
@@ -31,7 +31,7 @@
 | internal/logger | pass | 2 | 0 | 100.00% |
 | internal/network | pass | 46 | 0 | 91.00% |
 | internal/parser | pass | 94 | 0 | 83.64% |
-| internal/rule | pass | 26 | 0 | 92.18% |
+| internal/rule | pass | 26 | 0 | 91.91% |
 | internal/rulefile | pass | 7 | 0 | 93.26% |
 | internal/server | pass | 67 | 0 | 89.38% |
 | internal/source | pass | 5 | 0 | 94.39% |

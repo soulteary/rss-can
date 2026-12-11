@@ -1,6 +1,6 @@
 module github.com/soulteary/RSS-Can
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/chromedp/cdproto v0.160.9

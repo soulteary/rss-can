@@ -3,7 +3,7 @@ module github.com/soulteary/RSS-Can
 go 1.27.5
 
 require (
-	github.com/chromedp/cdproto v0.160.9
+	github.com/chromedp/cdproto v0.161.2
 	github.com/chromedp/chromedp v0.24.0
 	github.com/gofiber/fiber/v3 v3.7.0
 	github.com/redis/go-redis/v9 v9.24.1

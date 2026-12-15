@@ -89,7 +89,7 @@ func TestSourceWizardBrowserCreatesCredentialWithoutExecutingContent(t *testing.
 	}))
 	defer proxy.Close()
 	a.Config.PublicOrigin = proxy.URL
-	alloc, stop := remote.NewAllocator(ctx, discovery.URL, remote.NoModifyURL)
+	alloc, stop := remote.NewAllocator(ctx, discovery.URL)
 	defer stop()
 	root, stopRoot := chromedp.NewContext(alloc)
 	defer stopRoot()

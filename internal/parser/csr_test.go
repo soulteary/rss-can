@@ -150,7 +150,7 @@ func TestBrowserLifecycleAndLiveCache(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	allocCtx, allocCancel := remote.NewAllocator(ctx, websocketURL, remote.NoModifyURL)
+	allocCtx, allocCancel := remote.NewAllocator(ctx, websocketURL)
 	defer allocCancel()
 	controllerCtx, controllerCancel := chromedp.NewContext(allocCtx)
 	defer controllerCancel()

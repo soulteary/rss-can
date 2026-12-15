@@ -192,7 +192,7 @@ func withBrowserPage(ctx context.Context, container, proxyAddr, targetURL, cooki
 		if err != nil {
 			return err
 		}
-		allocCtx, allocCancel = remote.NewAllocator(ctx, address, remote.NoModifyURL, remote.WithDialTimeout(time.Until(deadline(ctx))))
+		allocCtx, allocCancel = remote.NewAllocator(ctx, address, remote.WithDialTimeout(time.Until(deadline(ctx))))
 	}
 	defer allocCancel()
 

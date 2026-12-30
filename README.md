@@ -1,6 +1,6 @@
 # RSS Can / RSS 罐头
 
-> v0.5.3 release notes: [cache and Redis dependencies](docs/releases/v0.5.3.md).
+> v0.5.7 release notes: [cache, browser and Deno updates](docs/releases/v0.5.7.md).
 
 **v0.5.0 adds optional team access, public fetch policy and a source wizard.** Historical `v0.4.0` does not implement these features and silently ignores their environment variables. Follow the [deployment and verification steps](docs/secure-deployment.md#build-and-verify-current-source) before configuring Stargate.
 
@@ -38,7 +38,7 @@ RSS Can parses web pages using rules and generates RSS, Atom or JSON Feed with c
 - Linux: AMD64(x86_64) / ARM64
 - macOS: AMD64(x86_64) /  ARMv64
 
-Current release: [v0.5.1](https://github.com/soulteary/rss-can/releases/tag/v0.5.1). See the [release notes](docs/releases/v0.5.1.md) for changes and upgrade requirements.
+Current release: [v0.5.7](https://github.com/soulteary/rss-can/releases/tag/v0.5.7). See the [release notes](docs/releases/v0.5.7.md) for changes and upgrade requirements.
 
 ## Usage
 
@@ -50,7 +50,7 @@ Download the binary from the github [release page](https://github.com/soulteary/
 
 ### JavaScript runtime
 
-v0.5.0 uses a persistent Deno worker by default. Install [Deno](https://docs.deno.com/runtime/getting_started/installation/) **2.9.8** on PATH, or set `RSS_CAN_DENO` to its executable. Build with `CGO_ENABLED=0 go build -o rssc .`; no build tag is needed. Tests also require Deno. v0.5.0 Docker images and all four standalone archives include pinned Deno 2.9.8. Keep the bundled executable beside `rssc`; no separate download is needed. Historical v0.3.12 retains its embedded runtime.
+v0.5.7 uses a persistent Deno worker by default. Install [Deno](https://docs.deno.com/runtime/getting_started/installation/) **2.9.10** on PATH, or set `RSS_CAN_DENO` to its executable. Build with `CGO_ENABLED=0 go build -o rssc .`; no build tag is needed. Tests also require Deno. v0.5.0 Docker images and all four standalone archives include pinned Deno 2.9.10. Keep the bundled executable beside `rssc`; no separate download is needed. Historical v0.3.12 retains its embedded runtime.
 
 The service checks every Deno worker before starting. `RSS_JS_WORKERS` defaults to `1` and accepts `1–16` (restart to change). Runtime lookup uses `RSS_CAN_DENO`, a `deno` executable beside `rssc`, then PATH. See the [upgrade guide](docs/upgrading.md) for installation, proxy/cookie behavior and concurrency limits. See [runtime setup](docs/deno-prototype.md) for lifecycle and deployment requirements.
 
@@ -68,8 +68,8 @@ The following behavior applies to v0.5.0:
 Pull the docker image and mount the `Feed rules` file in the project to the docker container:
 
 ```
-docker pull soulteary/rss-can:v0.5.1
-docker run --rm -it --user 65532:65532 -p 127.0.0.1:8080:8080 -e RSS_REDIS=false -v "$(pwd)/rules:/rules:ro" soulteary/rss-can:v0.5.1
+docker pull soulteary/rss-can:v0.5.7
+docker run --rm -it --user 65532:65532 -p 127.0.0.1:8080:8080 -e RSS_REDIS=false -v "$(pwd)/rules:/rules:ro" soulteary/rss-can:v0.5.7
 ```
 
 This command starts standalone mode. For bounded CPU/memory and a read-only root filesystem, use the [standalone Compose examples](example/README.md). Team access requires the additional [Stargate configuration](example/4.with-stargate/README.md); an image upgrade alone does not enable it.

@@ -142,7 +142,7 @@ class PortableRuntimeTests(VerifyReleaseTests):
         self.inspect_runtime.side_effect = None
         from prepare_deno import load_manifest
         manifest = load_manifest(pathlib.Path(__file__).resolve().parent.parent)
-        self.assertEqual(manifest['version'], '2.9.8')
+        self.assertEqual(manifest['version'], '2.9.10')
         self.assertEqual(len(manifest['platforms']), 4)
         with self.assertRaisesRegex(ValueError, 'Deno checksum mismatch'):
             REAL_INSPECT_DENO(b'tampered', 'linux', 'amd64')

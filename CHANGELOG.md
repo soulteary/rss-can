@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.5.7 - 2026-12-30
+
+Refresh cache-kit, redis-kit, chromedp and the bundled Deno runtime. See the [release and upgrade notes](docs/releases/v0.5.7.md).
+
 ## v0.5.3 - 2026-12-05
 
 Update cache-kit to v2.1.5 and redis-kit to v1.8.5. The Go dependency graph now selects go-redis v9.24.1. Source selector and feed hook validation were refactored, with additional tests for startup, parsing and management routes.

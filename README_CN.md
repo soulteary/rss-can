@@ -1,6 +1,6 @@
 # RSS Can / RSS 罐头
 
-> v0.5.3 发行说明：[缓存与 Redis 依赖更新](docs/releases/v0.5.3.md)。
+> v0.5.7 发行说明：[缓存、浏览器和 Deno 更新](docs/releases/v0.5.7.md)。
 
 **v0.5.0 新增可选的团队鉴权、公网抓取策略和来源向导。** 历史 `v0.4.0` 不支持这些功能，会静默忽略相关环境变量。配置 Stargate 前，请先按[部署与验收步骤](docs/secure-deployment.md#build-and-verify-current-source)验证运行版本。
 
@@ -37,7 +37,7 @@ RSS Can 通过规则解析网页，结合缓存生成 RSS、Atom 或 JSON Feed�
 - Linux: AMD64(x86_64) / ARM64
 - macOS: AMD64(x86_64) /  ARMv64
 
-当前版本：[v0.5.1](https://github.com/soulteary/rss-can/releases/tag/v0.5.1)。变更和升级须知见[发布说明](docs/releases/v0.5.1.md)。
+当前版本：[v0.5.7](https://github.com/soulteary/rss-can/releases/tag/v0.5.7)。变更和升级须知见[发布说明](docs/releases/v0.5.7.md)。
 
 ## 使用方法
 
@@ -49,7 +49,7 @@ RSS Can 通过规则解析网页，结合缓存生成 RSS、Atom 或 JSON Feed�
 
 ### JavaScript 运行时
 
-v0.5.0 默认使用常驻 Deno worker（`RSS_JS_WORKERS` 默认 `1`，可配置为 `1–16`，修改后重启）。请先安装 [Deno](https://docs.deno.com/runtime/getting_started/installation/) **2.9.8** 并加入 PATH，或用 `RSS_CAN_DENO` 指定可执行文件。使用 `CGO_ENABLED=0 go build -o rssc .` 构建，无需构建标签；运行测试也需要 Deno。v0.5.0 的 Docker 镜像和四平台独立归档均内置 Deno 2.9.8；保留与 `rssc` 同目录的 `deno`，无需额外下载。历史 v0.3.12 仍使用原来的内嵌运行时。
+v0.5.7 默认使用常驻 Deno worker（`RSS_JS_WORKERS` 默认 `1`，可配置为 `1–16`，修改后重启）。请先安装 [Deno](https://docs.deno.com/runtime/getting_started/installation/) **2.9.10** 并加入 PATH，或用 `RSS_CAN_DENO` 指定可执行文件。使用 `CGO_ENABLED=0 go build -o rssc .` 构建，无需构建标签；运行测试也需要 Deno。v0.5.0 的 Docker 镜像和四平台独立归档均内置 Deno 2.9.10；保留与 `rssc` 同目录的 `deno`，无需额外下载。历史 v0.3.12 仍使用原来的内嵌运行时。
 
 服务启动时会检查所有 Deno worker 是否可用。`RSS_CAN_DENO` 优先，其次查找 `rssc` 同目录的 `deno`，最后使用 PATH。安装、迁移、代理/Cookie 和并发说明见[升级指南](docs/upgrading.md)。生命周期与部署要求见[运行时说明](docs/deno-prototype.md)。
 
@@ -67,8 +67,8 @@ v0.5.0 默认使用常驻 Deno worker（`RSS_JS_WORKERS` 默认 `1`，可配置�
 使用下面的命令，下载最新版本的软件之后，使用 `docker run` 运行即可（记得将项目中的 Feed Rules 挂载到容器中）：
 
 ```
-docker pull soulteary/rss-can:v0.5.1
-docker run --rm -it --user 65532:65532 -p 127.0.0.1:8080:8080 -e RSS_REDIS=false -v "$(pwd)/rules:/rules:ro" soulteary/rss-can:v0.5.1
+docker pull soulteary/rss-can:v0.5.7
+docker run --rm -it --user 65532:65532 -p 127.0.0.1:8080:8080 -e RSS_REDIS=false -v "$(pwd)/rules:/rules:ro" soulteary/rss-can:v0.5.7
 ```
 
 此命令启动独立模式。需要 CPU/内存限制及只读根文件系统时，请使用[独立部署 Compose 示例](example/README.md)。团队模式还需完成 [Stargate 配置](example/4.with-stargate/README.md)，仅升级镜像不会自动启用鉴权。

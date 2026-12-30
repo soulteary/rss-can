@@ -3,13 +3,13 @@
 ## Which distribution am I running? / 先确认版本
 
 Published **v0.3.12** archives and images use the historical embedded runtime.
-They do not require Deno. **v0.4.0**, **v0.5.0**, **v0.5.1** and current source use
-Deno **2.9.8**, with CGO disabled in Go release binaries. Changes under
+They do not require Deno. **v0.4.0**, **v0.5.0**, **v0.5.1** use Deno **2.9.8**.
+**v0.5.7** and current source use Deno **2.9.10**, with CGO disabled in Go release binaries. Changes under
 a later `CHANGELOG.md` section do not change an existing published tag.
 Never replace a published release or its images to apply these changes.
 
-已发布的 **v0.3.12** 仍使用旧的内嵌运行时，无需 Deno。**v0.4.0**、**v0.5.0**、**v0.5.1** 和当前源码
-使用 Deno **2.9.8**。后续源码中的改动不会自动进入已发布版本；升级时使用新版本
+已发布的 **v0.3.12** 仍使用旧的内嵌运行时，无需 Deno。**v0.4.0**、**v0.5.0**、**v0.5.1** 使用 Deno **2.9.8**。
+**v0.5.7** 和当前源码使用 Deno **2.9.10**。后续源码中的改动不会自动进入已发布版本；升级时使用新版本
 或明确的源码构建镜像，不覆盖历史发布物。
 
 Team access, public fetch policy, the source wizard and `doctor` are available in

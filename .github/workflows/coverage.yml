@@ -21,7 +21,7 @@ jobs:
 
     services:
       redis:
-        image: redis:8-alpine
+        image: redis:8-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
         options: >-
           --health-cmd "redis-cli ping"
           --health-interval 10s
@@ -46,7 +46,7 @@ jobs:
       - name: Set up Deno runtime
         uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
         with:
-          deno-version: v2.9.8
+          deno-version: v2.9.10
 
       - name: Start isolated Chrome for required browser regressions
         shell: bash
@@ -88,26 +88,26 @@ jobs:
           test ! -L .github
           rm -f -- .github/go-test-report.md .github/go-test-report.json .github/coverage.svg .github/goreportcard.svg .github/goreportcard-report.md
           rm -rf -- .github/test-results
-      - name: Test, race and coverage (GTR v1.1.3)
+      - name: Test, race and coverage (GTR v1.1.4)
         if: "github.event_name == 'pull_request'"
         id: go_test_report
-        uses: soulteary/go-test-report-action@2760569379a1c95a195c602872ba00cd61495d89  # v1.1.3
+        uses: soulteary/go-test-report-action@a4b5a3903e0110916902813d86eb3c8ac6ba03d3  # v1.1.4
         with:
           directory: "."
           packages: "./..."
           race: "true"
           coverage_threshold: "0"
           test_args: "-count=1"
-          version: "v1.1.3"
+          version: "v1.1.4"
           cover_mode: "atomic"
           commit: "false"
-      - name: Go quality report (v1.1.7)
+      - name: Go quality report (v1.1.8)
         if: "!cancelled() && (github.event_name == 'pull_request') && steps.report_cleanup.outcome == 'success'"
         id: go_report_card
-        uses: soulteary/goreportcard-action@9744d0297ca0116cd4ef83e4ff6f3ba42a65a24d  # v1.1.7
+        uses: soulteary/goreportcard-action@18997c189c7e1da895bed1277d829bff666d44b8  # v1.1.8
         with:
           directory: "."
-          version: "v1.1.7"
+          version: "v1.1.8"
           threshold: "0"
           report: "true"
           commit: "false"

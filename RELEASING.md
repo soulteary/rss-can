@@ -19,7 +19,7 @@ and is not the normal release path.
 
 ## Publication gates
 
-GoReleaser v2.18.3 is fixed in `.github/workflows/build.yml`. Linux uses a pinned
+GoReleaser v2.20.7 is fixed in `.github/workflows/build.yml`. Linux uses a pinned
 Ubuntu 24.04 runner with CGO_ENABLED=0 for AMD64 and ARM64. macOS builds
 both architectures. All executables are named `rssc`; their version, full source
 commit and build timestamp are injected at link time.
@@ -28,7 +28,7 @@ GoReleaser only stages archives (`--skip=publish`). The three CI artifacts
 `release-linux`, `release-darwin-amd64`, and `release-darwin-arm64` contain four
 archives and three checksum files. Archives include rules, release notes,
 documentation and third-party license notices. Standalone binaries require Deno
-2.9.8 on PATH (or RSS_CAN_DENO); Docker images include the pinned Deno binary.
+2.9.10 on PATH (or RSS_CAN_DENO); Docker images include the pinned Deno binary.
 CI installs the same Deno version before running tests. Archives include
 `docs/upgrading.md`; follow it for the v0.3.12-to-Deno transition. The release
 tooling gate checks Docker and CI Deno pins against `.deno-version`.
